@@ -6,11 +6,12 @@ locals {
   quicksetup_target_regions = "us-east-2,us-east-1,us-west-2,ca-central-1,ca-west-1"
 
   # All organization account IDs for TargetAccounts (excluding the management account)
-  quicksetup_target_accounts_raw = [
-    for acc_id in keys(local.all_aws_account_ids) : acc_id
-    if acc_id != var.aws_account_id_management
+  # The management account cannot be a target account for DHMC Quick Setup
+  quicksetup_target_accounts_list = [
+    for acc_id in keys(local.all_aws_account_ids) : trimspace(acc_id)
+    if trimspace(acc_id) != "" && trimspace(acc_id) != data.aws_caller_identity.current.account_id
   ]
-  quicksetup_target_accounts = join(",", local.quicksetup_target_accounts_raw)
+  quicksetup_target_accounts = join(",", local.quicksetup_target_accounts_list)
 }
 
 # Configuration Manager for Default Host Management (DHMC)
