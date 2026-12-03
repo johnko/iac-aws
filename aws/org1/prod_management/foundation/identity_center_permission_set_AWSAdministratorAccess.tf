@@ -1,3 +1,18 @@
+# Import existing AWSAdministratorAccess permission set created by AWS Control Tower
+# Permission set ID can be found in the IAM role name: AWSReservedSSO_AWSAdministratorAccess_<id>
+# Import format: "<instance_arn>,<permission_set_arn>"
+# Example: "arn:aws:sso:::instance/ssoins-1234567890abcdef,arn:aws:sso:::permissionSet/ssoins-1234567890abcdef/ps-ef77d6f6792a9956"
+#
+# To find the instance ARN, run:
+#   aws sso-admin list-instances --region us-east-1
+#
+# Then uncomment and update the import block below before running: terraform plan
+
+# import {
+#   to = aws_ssoadmin_permission_set.AWSAdministratorAccess
+#   id = "arn:aws:sso:::instance/ssoins-<instance_id>,arn:aws:sso:::permissionSet/ssoins-<instance_id>/ps-ef77d6f6792a9956"
+# }
+
 resource "aws_ssoadmin_permission_set" "AWSAdministratorAccess" {
   name         = "AWSAdministratorAccess"
   description  = "Provides full access to AWS services and resources."

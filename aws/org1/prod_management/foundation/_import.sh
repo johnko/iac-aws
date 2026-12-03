@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 set -euxo pipefail
 
-# Import existing AWSAdministratorAccess permission set
-# Get the SSO instance ARN first:
-# SSO_INSTANCE_ARN=$(aws sso-admin list-instances --query 'Instances[0].InstanceArn' --output text)
-# terraform import aws_ssoadmin_permission_set.AWSAdministratorAccess "arn:aws:sso:::permissionSet/${SSO_INSTANCE_ARN}/ps-<permission-set-id>"
+# Note: Import is now handled via Terraform import blocks in
+# identity_center_permission_set_AWSAdministratorAccess.tf
+# Uncomment the import block and update the ID before running terraform plan
