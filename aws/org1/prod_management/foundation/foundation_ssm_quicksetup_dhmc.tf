@@ -5,12 +5,9 @@
 locals {
   quicksetup_target_regions = "us-east-2,us-east-1,us-west-2,ca-central-1,ca-west-1"
 
-  # All organization account IDs for TargetAccounts (excluding the management account)
-  quicksetup_target_accounts_raw = [
-    for acc_id in keys(local.all_aws_account_ids) : acc_id
-    if acc_id != var.aws_account_id_management
-  ]
-  quicksetup_target_accounts = join(",", local.quicksetup_target_accounts_raw)
+  # Test with single account (PlaygroundRSWEA) to isolate the issue
+  # Once confirmed working, expand to other accounts
+  quicksetup_target_accounts = "764858776402"
 }
 
 # Configuration Manager for Default Host Management (DHMC)
