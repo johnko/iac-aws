@@ -8,10 +8,10 @@
 #
 # Then uncomment and update the import block below before running: terraform plan
 
-# import {
-#   to = aws_ssoadmin_permission_set.AWSAdministratorAccess
-#   id = "arn:aws:sso:::instance/ssoins-<instance_id>,arn:aws:sso:::permissionSet/ssoins-<instance_id>/ps-ef77d6f6792a9956"
-# }
+import {
+  to = aws_ssoadmin_permission_set.AWSAdministratorAccess
+  id = "arn:aws:sso:::instance/ssoins-8824c64d31dac3f3,arn:aws:sso:::permissionSet/ssoins-8824c64d31dac3f3/ps-ef77d6f6792a9956"
+}
 
 resource "aws_ssoadmin_permission_set" "AWSAdministratorAccess" {
   name         = "AWSAdministratorAccess"
