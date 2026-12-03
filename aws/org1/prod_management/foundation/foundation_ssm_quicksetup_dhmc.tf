@@ -5,9 +5,9 @@
 locals {
   quicksetup_target_regions = "us-east-2,us-east-1,us-west-2,ca-central-1,ca-west-1"
 
-  # Test with single account (PlaygroundRSWEA) to isolate the issue
+  # Test with single account (DeploymentBuilds) to isolate the issue
   # Once confirmed working, expand to other accounts
-  quicksetup_target_accounts = "764858776402"
+  quicksetup_target_accounts = "034259613105"
 }
 
 # Configuration Manager for Default Host Management (DHMC)
